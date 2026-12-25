@@ -1,7 +1,7 @@
 import { GatewayDispatchEvents } from "@discordjs/core";
-import { createEventHandler } from "..";
 import { updateGroups } from "../../global-state/groups";
 import { logger as baseLogger } from "../../logger";
+import { createEventHandler } from "..";
 
 export const handleGuildCreate = createEventHandler(
 	GatewayDispatchEvents.GuildCreate,

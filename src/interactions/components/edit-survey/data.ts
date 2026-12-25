@@ -1,6 +1,6 @@
 import { ComponentType } from "@discordjs/core";
 import { z } from "zod";
-import { SnowflakeSchema, snowflakeRegex } from "../../../schemas";
+import { SnowflakeSchema, snowflakeRegex } from "../../../schemas/snowflake";
 
 const customIdRegex = new RegExp(`editSurvey-${snowflakeRegex.source}`);
 

@@ -36,14 +36,14 @@ export async function handleEditSurveyComponentInteraction(
 	// PERMISSIONS: Read Messages/View Channels + Read Message History
 	const surveyMessage = await api.channels.getMessage(
 		data.channel_id,
-		// biome-ignore lint/style/noNonNullAssertion:
+		// biome-ignore lint/style/noNonNullAssertion: guaranteed by customIdRegex
 		data.data.custom_id.split("-")[1]! as Snowflake,
 	);
 	logger.debug(
 		{ componentInteractionData: data },
 		`editing the survey ${surveyMessage.channel_id}/${surveyMessage.id}`,
 	);
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const members = await membersFromEmbed(surveyMessage.embeds[0]!, data.guild_id, { db, logger });
 	await api.interactions.deferMessageUpdate(data.id, data.token);
 	// PERMISSIONS: Embed Links

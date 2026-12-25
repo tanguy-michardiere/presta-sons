@@ -1,9 +1,11 @@
 import type { APIEmbedField, Snowflake } from "@discordjs/core";
-import type { Status } from "..";
 import { snowflakeFromTag } from "../../tag";
+import type { Status } from "..";
 
 /** @returns `Record<groupName, Record<userSnowflake, status>>` */
-export const extractStatus = (fields: APIEmbedField[]): Record<string, Record<Snowflake, Status>> =>
+export const extractStatus = (
+	fields: Array<APIEmbedField>,
+): Record<string, Record<Snowflake, Status>> =>
 	Object.fromEntries(
 		fields
 			.filter(({ value, inline }) => inline === true && value.length > 0)

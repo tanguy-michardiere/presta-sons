@@ -13,16 +13,16 @@ export async function handleTagPendingCommand(
 	data: TagPendingCommandData,
 	{ api, db, logger }: { api: API; db: Db; logger: Logger },
 ): Promise<void> {
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const surveyMessage = data.data.resolved.messages[data.data.target_id]!;
 	if (surveyMessage.author.id !== data.application_id || surveyMessage.embeds.length !== 1) {
 		throw new InteractionError(tagPendingCommandMessages.errors.onlyUsableOnSurveyMessage);
 	}
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	if (!(await isAdmin(data.member.user!.id, { guildSnowflake: data.guild_id, db }))) {
 		throw new InteractionError(tagPendingCommandMessages.errors.userIsNotAdmin);
 	}
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const members = await membersFromEmbed(surveyMessage.embeds[0]!, data.guild_id, { db, logger });
 	const pending = extractPendingMembers(members);
 	if (pending.length === 0) {

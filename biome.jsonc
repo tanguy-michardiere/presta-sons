@@ -5,45 +5,31 @@
 		"clientKind": "git",
 		"defaultBranch": "production"
 	},
-	"linter": {
-		"rules": {
-			"all": true,
-			"correctness": {
-				"useImportExtensions": "off"
-			},
-			"style": {
-				"useNamingConvention": "off"
-			},
-			"nursery": {
-				"all": true,
-				"noEnum": "off",
-				"noSecrets": "off",
-				"useImportRestrictions": "off"
-			}
-		}
-	},
 	"formatter": {
+		"enabled": true,
 		"lineWidth": 100
 	},
-	"organizeImports": {
-		"enabled": true
+	"linter": {
+		"enabled": true,
+		"domains": {
+			"project": "recommended"
+		}
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on",
+				"useSortedAttributes": "on"
+			}
+		}
 	},
 	"javascript": {
 		"globals": ["Bun"]
 	},
 	"overrides": [
 		{
-			// VSCode JSON files are actually JSONC
-			"include": [".vscode/*.json"],
-			"json": {
-				"parser": {
-					"allowComments": true
-				}
-			}
-		},
-		{
 			// most config files require a default export
-			"include": ["*.config.ts"],
+			"includes": ["*.config.ts"],
 			"linter": {
 				"rules": {
 					"style": {
@@ -53,7 +39,7 @@
 			}
 		},
 		{
-			"include": ["**/*.test.ts"],
+			"includes": ["**/*.test.ts"],
 			"linter": {
 				"rules": {
 					"style": {

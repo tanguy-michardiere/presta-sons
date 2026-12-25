@@ -19,7 +19,7 @@ export const informationsFromEmbed = (embed: APIEmbed): string | undefined =>
 		?.value;
 
 export async function membersFromEmbed(
-	embed: APIEmbed,
+	embed: { fields?: Array<APIEmbedField> },
 	guildSnowflake: Snowflake,
 	{ db, logger }: { db: Db; logger: Logger },
 ): Promise<Groups> {

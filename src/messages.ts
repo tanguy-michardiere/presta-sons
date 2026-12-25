@@ -1,6 +1,6 @@
 import type { APIMessage, Snowflake } from "@discordjs/core";
 import { env } from "./env";
-import { snowflakeRegex } from "./schemas";
+import { snowflakeRegex } from "./schemas/snowflake";
 import { Status } from "./utils/embed/status";
 import { tagFromSnowflake } from "./utils/embed/tag";
 

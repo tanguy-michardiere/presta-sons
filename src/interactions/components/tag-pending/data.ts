@@ -1,11 +1,6 @@
-import type {
-	APIInteractionDataResolved,
-	APIInteractionDataResolvedChannel,
-	Snowflake,
-} from "@discordjs/core";
 import { ComponentType } from "@discordjs/core";
 import { z } from "zod";
-import { SnowflakeSchema, snowflakeRegex } from "../../../schemas";
+import { SnowflakeSchema, snowflakeRegex } from "../../../schemas/snowflake";
 
 const customIdRegex = new RegExp(`tagPending-${snowflakeRegex.source}`);
 
@@ -19,15 +14,9 @@ export const TagPendingComponentInteractionData = z.object({
 			component_type: z.literal(ComponentType.ChannelSelect),
 			custom_id: z.string().regex(customIdRegex),
 			values: z.tuple([SnowflakeSchema]),
-			resolved: z
-				.custom<APIInteractionDataResolved>((val) => val !== undefined)
-				.refine(
-					(
-						val,
-					): val is APIInteractionDataResolved & {
-						channels: Record<Snowflake, APIInteractionDataResolvedChannel>;
-					} => val.channels !== undefined,
-				),
+			resolved: z.object({
+				channels: z.record(SnowflakeSchema, z.object({ id: SnowflakeSchema })),
+			}),
 		})
 		.refine((val) => val.values[0] in val.resolved.channels),
 });

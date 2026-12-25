@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Snowflake } from "@discordjs/core";
-import { Status } from "../..";
 import { logger } from "../../../../../logger";
+import { Status } from "../..";
 import { extractMissingGroups } from "./missing";
 
 describe("extractMissingGroups", () => {

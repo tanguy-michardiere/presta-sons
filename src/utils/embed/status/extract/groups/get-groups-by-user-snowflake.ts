@@ -8,7 +8,7 @@ export const getGroupsByUserSnowflake = (groups: Groups): Record<Snowflake, stri
 		)
 		.reduce<Record<Snowflake, string[]>>((result, { snowflake, groupName }) => {
 			if (snowflake in result) {
-				// biome-ignore lint/style/noNonNullAssertion:
+				// biome-ignore lint/style/noNonNullAssertion: TODO
 				result[snowflake]!.push(groupName);
 			} else {
 				result[snowflake] = [groupName];

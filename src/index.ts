@@ -4,10 +4,10 @@ import { Client, GatewayDispatchEvents, GatewayIntentBits } from "@discordjs/cor
 import { REST } from "@discordjs/rest";
 import { WebSocketManager } from "@discordjs/ws";
 import { env } from "./env";
+import { handleGuildCreate } from "./event-handlers/guild/create";
 import { handleGuildMemberRemove } from "./event-handlers/guild-member/remove";
 import { handleGuildMemberUpdate } from "./event-handlers/guild-member/update";
 import { handleGuildRoleUpdate } from "./event-handlers/guild-role/update";
-import { handleGuildCreate } from "./event-handlers/guild/create";
 import { handleInteractionCreate } from "./event-handlers/interaction/create";
 import { handleReady } from "./event-handlers/ready";
 import { logger } from "./logger";

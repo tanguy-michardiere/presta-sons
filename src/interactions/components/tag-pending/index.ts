@@ -13,16 +13,16 @@ export async function handleTagPendingComponentInteraction(
 	// PERMISSIONS: Read Messages/View Channels + Read Message History
 	const surveyMessage = await api.channels.getMessage(
 		data.channel_id,
-		// biome-ignore lint/style/noNonNullAssertion:
+		// biome-ignore lint/style/noNonNullAssertion: TODO
 		data.data.custom_id.split("-")[1]! as Snowflake,
 	);
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const channel = data.data.resolved.channels[data.data.values[0]]!;
 	logger.debug(
 		{ componentInteractionData: data },
 		`tagging all pending members for ${surveyMessage.channel_id}/${surveyMessage.id} in ${channel.id}`,
 	);
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const members = await membersFromEmbed(surveyMessage.embeds[0]!, data.guild_id, { db, logger });
 	const pending = extractPendingMembers(members);
 	// PERMISSIONS: Send Messages

@@ -1,13 +1,7 @@
-import type {
-	APIEmbed,
-	APIGuildMember,
-	APIMessage,
-	APIMessageInteraction,
-	APIUser,
-} from "@discordjs/core";
 import { ComponentType } from "@discordjs/core";
 import { z } from "zod";
-import { SnowflakeSchema } from "../../../schemas";
+import { APIEmbedSchema } from "../../../schemas/api-embed";
+import { SnowflakeSchema } from "../../../schemas/snowflake";
 import { Status } from "../../../utils/embed/status";
 
 export const SurveyButtonComponentInteractionData = z.object({
@@ -15,18 +9,13 @@ export const SurveyButtonComponentInteractionData = z.object({
 	token: z.string(),
 	channel_id: SnowflakeSchema,
 	guild_id: SnowflakeSchema,
-	message: z
-		.custom<APIMessage>((val) => val !== undefined)
-		.refine(
-			(val): val is APIMessage & { interaction: APIMessageInteraction; embeds: [APIEmbed] } =>
-				val.interaction !== undefined && val.embeds.length === 1,
-		),
-	member: z
-		.custom<APIGuildMember>((val) => val !== undefined)
-		.refine((val): val is APIGuildMember & { user: APIUser } => val.user !== undefined),
+	message: z.object({
+		embeds: z.tuple([APIEmbedSchema]),
+	}),
+	member: z.object({ user: z.object({ id: SnowflakeSchema }) }),
 	data: z.object({
 		component_type: z.literal(ComponentType.Button),
-		custom_id: z.nativeEnum(Status),
+		custom_id: z.enum(Status),
 	}),
 });
 export type SurveyButtonComponentInteractionData = z.infer<

@@ -1,6 +1,6 @@
 import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
-import { SnowflakeSchema } from "./schemas";
+import { SnowflakeSchema } from "./schemas/snowflake";
 
 export const env = createEnv({
 	server: {
@@ -13,7 +13,6 @@ export const env = createEnv({
 		ROLE_PREFIX: z.string().default("ps "),
 		ADMIN_ROLE_NAME: z.string().default("Admin Presta'sons"),
 	},
-	// biome-ignore lint/nursery/noProcessEnv: checked by t3env
 	runtimeEnv: process.env,
 	emptyStringAsUndefined: true,
 });

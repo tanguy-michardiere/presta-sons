@@ -65,17 +65,17 @@ export async function handleEditSurveyCommand(
 	data: EditSurveyCommandData,
 	{ api, db, logger }: { api: API; db: Db; logger: Logger },
 ): Promise<void> {
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const surveyMessage = data.data.resolved.messages[data.data.target_id]!;
 	if (surveyMessage.author.id !== data.application_id || surveyMessage.embeds.length !== 1) {
 		throw new InteractionError(editSurveyCommandMessages.errors.onlyUsableOnSurveyMessage);
 	}
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	if (!(await isAdmin(data.member.user!.id, { guildSnowflake: data.guild_id, db }))) {
 		throw new InteractionError(editSurveyCommandMessages.errors.userIsNotAdmin);
 	}
 	logger.debug({ commandData: data }, "creating a modal to edit a survey");
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	const embed = surveyMessage.embeds[0]!;
 	const informations = informationsFromEmbed(embed);
 	await api.interactions.createModal(data.id, data.token, {

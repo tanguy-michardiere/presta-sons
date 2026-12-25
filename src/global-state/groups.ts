@@ -78,8 +78,7 @@ export async function updateGroups(
 	const groupRoleSnowflakes = groupRoles.map(({ snowflake }) => snowflake);
 	const members = allMembers
 		.filter((member) => member.roles.some((snowflake) => groupRoleSnowflakes.includes(snowflake)))
-		// biome-ignore lint/style/noNonNullAssertion:
-		.map(({ user, roles }) => ({ snowflake: user!.id, roles }));
+		.map(({ user, roles }) => ({ snowflake: user.id, roles }));
 	childLogger.setBindings({ members });
 	await db.delete(guilds).where(eq(guilds.snowflake, guildSnowflake));
 	const [insertedGuild, insertedUsers] = await Promise.all([
@@ -87,7 +86,7 @@ export async function updateGroups(
 			.insert(guilds)
 			.values({ snowflake: guildSnowflake })
 			.returning({ id: guilds.id })
-			// biome-ignore lint/style/noNonNullAssertion:
+			// biome-ignore lint/style/noNonNullAssertion: guaranteed by the insert
 			.then((guilds) => guilds[0]!),
 		db
 			.insert(users)
@@ -112,7 +111,7 @@ export async function updateGroups(
 			.insert(membersTable)
 			.values(
 				members.map(({ snowflake, roles }) => ({
-					// biome-ignore lint/style/noNonNullAssertion:
+					// biome-ignore lint/style/noNonNullAssertion: userIdBySnowflake has all user snowflakes
 					userId: userIdBySnowflake[snowflake]!,
 					guildId: insertedGuild.id,
 					admin: roles.some((id) => adminRoleSnowflakes.includes(id)),
@@ -137,9 +136,9 @@ export async function updateGroups(
 			members
 				.filter(({ roles }) => roles.includes(groupSnowflake))
 				.map(({ snowflake: userSnowflake }) => ({
-					// biome-ignore lint/style/noNonNullAssertion:
+					// biome-ignore lint/style/noNonNullAssertion: userIdBySnowflake has all user snowflakes, and memberIdByUserId has all user IDs
 					memberId: memberIdByUserId[userIdBySnowflake[userSnowflake]!]!,
-					// biome-ignore lint/style/noNonNullAssertion:
+					// biome-ignore lint/style/noNonNullAssertion: groupIdBySnowflake has all group snowflakes
 					groupId: groupIdBySnowflake[groupSnowflake]!,
 				})),
 		),
@@ -164,7 +163,7 @@ export async function getGroups(guildSnowflake: Snowflake, { db }: { db: Db }): 
 		},
 	});
 	if (guild === undefined) {
-		throw new Error("guild not found");
+		throw new Error("Guild not found");
 	}
 	return guild.groups.map(({ name, members }) => ({
 		name,

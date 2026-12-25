@@ -1,7 +1,7 @@
 import type { Snowflake } from "@discordjs/core";
-import { Status } from "../..";
 import type { Groups } from "../../../../../global-state/groups";
 import type { Logger } from "../../../../../logger";
+import { Status } from "../..";
 import { getGroupsByUserSnowflake } from "./get-groups-by-user-snowflake";
 
 export function extractMissingGroups(
@@ -32,7 +32,7 @@ export function extractMissingGroups(
 		const overlaps = notNoGroupMembers
 			.map(({ snowflake: userSnowflake }) => ({
 				userSnowflake,
-				// biome-ignore lint/style/noNonNullAssertion:
+				// biome-ignore lint/style/noNonNullAssertion: TODO
 				otherGroupNames: groupsByUserSnowflake[userSnowflake]!.filter(
 					(otherGroupName) => otherGroupName !== groupName,
 				),

@@ -11,10 +11,11 @@ RUN bun run build
 
 
 
-FROM gcr.io/distroless/base-debian12
+FROM gcr.io/distroless/base-debian13
 
 ENV NODE_ENV="production"
 
 COPY --from=builder /home/bun/app/presta-sons /presta-sons
+COPY --from=builder /home/bun/app/presta-sons.map /presta-sons.map
 
 CMD ["/presta-sons"]

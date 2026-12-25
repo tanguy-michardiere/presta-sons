@@ -27,7 +27,7 @@ export async function handleCreateSurveyCommand(
 	data: CreateSurveyCommandData,
 	{ api, db, logger }: { api: API; db: Db; logger: Logger },
 ): Promise<void> {
-	// biome-ignore lint/style/noNonNullAssertion:
+	// biome-ignore lint/style/noNonNullAssertion: TODO
 	if (!(await isAdmin(data.member.user!.id, { guildSnowflake: data.guild_id, db }))) {
 		throw new InteractionError(createSurveyCommandMessages.errors.userIsNotAdmin);
 	}
@@ -39,7 +39,7 @@ export async function handleCreateSurveyCommand(
 		(option) => option.name === createSurveyCommandMessages.threadOptionName,
 	)?.value;
 	if (threadSnowflake !== undefined) {
-		// biome-ignore lint/style/noNonNullAssertion:
+		// biome-ignore lint/style/noNonNullAssertion: TODO
 		threadSnowflake = data.data.resolved!.channels[threadSnowflake]!.id; // TODO why?
 	} else if (data.channel.type === ChannelType.PublicThread) {
 		threadSnowflake = data.channel.id;

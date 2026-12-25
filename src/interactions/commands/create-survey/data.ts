@@ -1,14 +1,7 @@
-import type {
-	APIGuildMember,
-	APIInteractionDataResolved,
-	APIInteractionDataResolvedChannel,
-	APIUser,
-	Snowflake,
-} from "@discordjs/core";
 import { ApplicationCommandOptionType, ApplicationCommandType, ChannelType } from "@discordjs/core";
 import { z } from "zod";
 import { createSurveyCommandMessages } from "../../../messages";
-import { SnowflakeSchema } from "../../../schemas";
+import { SnowflakeSchema } from "../../../schemas/snowflake";
 
 export const CreateSurveyCommandData = z.object({
 	id: SnowflakeSchema,
@@ -17,11 +10,9 @@ export const CreateSurveyCommandData = z.object({
 	guild_id: SnowflakeSchema,
 	channel: z.object({
 		id: SnowflakeSchema,
-		type: z.nativeEnum(ChannelType),
+		type: z.enum(ChannelType),
 	}),
-	member: z
-		.custom<APIGuildMember>((val) => val !== undefined)
-		.refine((val): val is APIGuildMember & { user: APIUser } => val.user !== undefined),
+	member: z.object({ user: z.object({ id: SnowflakeSchema }) }),
 	data: z
 		.object({
 			type: z.literal(ApplicationCommandType.ChatInput),
@@ -42,17 +33,9 @@ export const CreateSurveyCommandData = z.object({
 					]),
 				),
 			),
-			resolved: z.optional(
-				z
-					.custom<APIInteractionDataResolved>((val) => val !== undefined)
-					.refine(
-						(
-							val,
-						): val is APIInteractionDataResolved & {
-							channels: Record<Snowflake, APIInteractionDataResolvedChannel>;
-						} => val.channels !== undefined,
-					),
-			),
+			resolved: z.object({
+				channels: z.record(SnowflakeSchema, z.object({ id: SnowflakeSchema })),
+			}),
 		})
 		.refine((val) => {
 			const threadSnowflake = val.options?.find(

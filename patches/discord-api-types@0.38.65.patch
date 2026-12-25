@@ -1,0 +1,13 @@
+diff --git a/globals.d.ts b/globals.d.ts
+index 58c3b6304cf7e74db454d64c4a6d1bc2948f85d9..42b60e8cea353aa4f48df0b320e224256a77e85c 100644
+--- a/globals.d.ts
++++ b/globals.d.ts
+@@ -1,7 +1,7 @@
+ /**
+  * @see {@link https://discord.com/developers/docs/reference#snowflakes}
+  */
+-export type Snowflake = string;
++export type Snowflake = string & import("zod").$brand<"Snowflake">;
+ /**
+  * @see {@link https://discord.com/developers/docs/topics/permissions}
+  */

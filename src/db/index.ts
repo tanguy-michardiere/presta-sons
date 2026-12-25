@@ -1,7 +1,6 @@
 import { Database } from "bun:sqlite";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import { logger } from "../logger";
-// @ts-expect-error
 import migration from "./_migration.sql" with { type: "text" };
 import { schema } from "./schema";
 
